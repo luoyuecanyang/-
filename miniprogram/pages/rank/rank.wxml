@@ -1,0 +1,25 @@
+<!-- pages/rank/rank.wxml -->
+<view class="rank-container">
+  <!-- 警戒线提示 -->
+  <view class="warning-bar">
+    <text class="warning-icon">⚠️</text>
+    <text class="warning-text">警戒积分线：{{warningScore}}分（低于此分数将标红）</text>
+  </view>
+
+  <!-- 排名列表 -->
+  <view class="rank-list">
+    <view class="rank-item" wx:for="{{rankList}}" wx:key="index">
+      <view class="rank-num {{item.rank <= 3 ? 'top-rank' : ''}}">{{item.rank}}</view>
+      <view class="rank-name">{{item.name}}</view>
+      <view class="rank-score {{item.integral < warningScore ? 'danger-score' : ''}}">
+        {{item.integral}}分
+        <text wx:if="{{item.integral < warningScore}}" class="danger-icon">⚠️</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的排名 -->
+  <view class="my-rank" wx:if="{{myRank > 0}}">
+    <text>我的排名：{{myRank}} / {{rankList.length}}</text>
+  </view>
+</view>

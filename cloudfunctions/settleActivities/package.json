@@ -1,0 +1,9 @@
+{
+  "name": "settleActivities",
+  "version": "1.0.0",
+  "description": "每天凌晨2点自动结算已结束活动的积分",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.4"
+  }
+}

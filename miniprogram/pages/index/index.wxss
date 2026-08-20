@@ -1,0 +1,87 @@
+/* pages/index/index.wxss */
+.container {
+  padding-bottom: 120rpx;
+}
+.banner-swiper {
+  height: 400rpx;   /* 可根据图片比例调整此值 */
+  width: 100%;
+}
+.banner-img {
+  width: 100%;
+  height: 100%;
+}
+.banner-overlay {
+  position: absolute;
+  top: 120rpx;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: white;
+  text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.5);
+}
+.banner-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  display: block;
+}
+.banner-subtitle {
+  font-size: 32rpx;
+}
+.user-card {
+  background: #fff;
+  margin: 30rpx;
+  border-radius: 24rpx;
+  padding: 30rpx;
+}
+.user-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+.integral {
+  color: #c90000;
+  font-weight: bold;
+}
+.function-area {
+  margin: 30rpx;
+}
+.function-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30rpx;
+}
+.function-item {
+  background: #fff;
+  padding: 40rpx 0;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 500;
+  position: relative;
+  border-radius: 20rpx;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;      /* 宽高比 4:3，适应大多数图片比例 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.function-item text {
+  position: relative;
+  z-index: 2;
+  color: black;
+  font-weight: bold;
+  font-size: 36rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+}
+
+/* 管理员提示 */
+.admin-tip {
+  background: #fff3e0;
+  margin: 30rpx;
+  padding: 40rpx;
+  text-align: center;
+  border-radius: 24rpx;
+  color: #c90000;
+  font-size: 28rpx;
+}

@@ -1,0 +1,60 @@
+/* pages/branchAnswerToday/branchAnswerToday.wxss */
+.container {
+  padding: 30rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #c90000;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+.subtitle {
+  text-align: center;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 30rpx;
+}
+.stat-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 30rpx;
+}
+.summary {
+  display: flex;
+  justify-content: space-around;
+  padding-bottom: 30rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+  margin-bottom: 30rpx;
+  font-size: 30rpx;
+  color: #333;
+}
+.list-header, .list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  font-size: 30rpx;
+}
+.list-header {
+  font-weight: bold;
+  color: #666;
+  border-bottom: 2rpx solid #eee;
+}
+.list-item {
+  border-bottom: 1rpx solid #f5f5f5;
+}
+.completed {
+  color: #28a745;
+}
+.not-completed {
+  color: #dc3545;
+}
+.empty-tip {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 32rpx;
+}

@@ -1,0 +1,15 @@
+<!-- pages/participants/participants.wxml -->
+<view class="container">
+  <view class="title">参与人员名单</view>
+  <block wx:if="{{participants.length > 0}}">
+    <view class="list">
+      <view class="list-item" wx:for="{{participants}}" wx:key="account">
+        <text class="name">{{item.name}}</text>
+        <text class="account">账号：{{item.account}}</text>
+        <text class="phone">电话：{{item.phone}}</text>
+        <text class="branch">支部：{{item.branch}}</text>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty">暂无人员报名</view>
+</view>

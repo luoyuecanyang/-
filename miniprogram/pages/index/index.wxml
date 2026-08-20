@@ -1,0 +1,49 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 轮播图 -->
+  <swiper class="banner-swiper" autoplay circular interval="3000" indicator-dots="{{bannerList.length > 0}}">
+    <swiper-item wx:for="{{bannerList}}" wx:key="index">
+      <image src="{{item}}" mode="aspectFill" class="banner-img"></image>
+    </swiper-item>
+  </swiper>
+  <view class="banner-overlay" wx:if="{{!bannerList.length}}">
+    <text class="banner-title">党建积分管理系统</text>
+    <text class="banner-subtitle">不忘初心，牢记使命</text>
+  </view>
+
+  <!-- 用户卡片 -->
+  <view class="user-card">
+    <view class="user-title">欢迎回来，{{userInfo.name}}！</view>
+    <view class="info-item"><text class="label">所属支部</text><text class="value">{{userInfo.branch || '未分配'}}</text></view>
+    <view class="info-item"><text class="label">当前角色</text><text class="value">{{userInfo.role == 1 ? '管理员' : (userInfo.role == 2 ? '支部书记' : '普通党员')}}</text></view>
+    <view class="info-item"><text class="label">当前积分</text><text class="value integral">{{userInfo.integral || 0}} 分</text></view>
+  </view>
+
+  <!-- 快捷服务（管理员不显示） -->
+<view class="function-area" wx:if="{{userInfo.role !== 1}}">
+  <view class="area-title">快捷服务</view>
+  <view class="function-grid">
+    <view class="function-item" bindtap="goActivity" style="background-image: url('{{activityBg}}'); background-size: cover; background-position: center;">
+      <view class="mask"></view>
+      <text>党建活动</text>
+    </view>
+    <view class="function-item" bindtap="goAnswer" style="background-image: url('{{answerBg}}'); background-size: cover; background-position: center;">
+      <view class="mask"></view>
+      <text>每日答题</text>
+    </view>
+    <view class="function-item" bindtap="goRank" style="background-image: url('{{rankBg}}'); background-size: cover; background-position: center;">
+      <view class="mask"></view>
+      <text>积分排名</text>
+    </view>
+    <view class="function-item" bindtap="goPersonal" style="background-image: url('{{personalBg}}'); background-size: cover; background-position: center;">
+      <view class="mask"></view>
+      <text>个人中心</text>
+    </view>
+  </view>
+</view>
+
+  <!-- 管理员专用提示 -->
+  <view class="admin-tip" wx:if="{{userInfo.role === 1}}">
+    <text>您当前为管理员，只能使用批量注册功能</text>
+  </view>
+</view>

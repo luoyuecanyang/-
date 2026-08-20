@@ -1,0 +1,121 @@
+/* pages/answer/answer.wxss */
+.answer-container {
+  padding: 30rpx;
+}
+.admin-bar {
+  margin-bottom: 30rpx;
+}
+.admin-bar button {
+  margin: 20rpx 0;
+  background-color: #c90000;
+  color: white;
+}
+.question-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+.question-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+.option-item {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 0;
+}
+.option-item radio {
+  transform: scale(1.1);
+  margin-right: 20rpx;
+}
+.option-text {
+  font-size: 32rpx;
+}
+.submit-btn {
+  background: #c90000;
+  color: white;
+  border-radius: 60rpx;
+  font-size: 32rpx;
+  padding: 24rpx;
+  margin: 40rpx 0;
+}
+.result {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  text-align: center;
+  font-size: 36rpx;
+}
+.tip {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #666;
+}
+.score-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #c90000;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+  margin-bottom: 30rpx;
+}
+
+.answer-review {
+  margin-top: 20rpx;
+}
+.review-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #333;
+  padding-left: 10rpx;
+}
+.review-item {
+  background: #f9f9f9;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+.review-question {
+  font-size: 30rpx;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+  color: #333;
+}
+.review-answer {
+  font-size: 28rpx;
+  margin: 8rpx 0;
+  display: flex;
+  align-items: center;
+}
+.review-answer .label {
+  width: 120rpx;
+  color: #666;
+}
+.correct-option {
+  color: #28a745;
+  font-weight: 500;
+}
+.wrong-option {
+  color: #dc3545;
+  text-decoration: line-through;
+}
+.explain {
+  font-size: 26rpx;
+  color: #c90000;
+  margin-top: 10rpx;
+  padding-top: 8rpx;
+  border-top: 1rpx dashed #eee;
+}
+.explain.correct {
+  color: #28a745;
+}

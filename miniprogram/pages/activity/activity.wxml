@@ -1,0 +1,66 @@
+<!-- pages/activity/activity.wxml -->
+<view class="activity-container">
+  <view class="tab-bar">
+    <view class="tab-item {{tab == 1 ? 'active' : ''}}" bindtap="switchTab" data-tab="1">可报名活动</view>
+    <view class="tab-item {{tab == 2 ? 'active' : ''}}" bindtap="switchTab" data-tab="2">我参与的</view>
+    <view class="tab-item {{tab == 3 ? 'active' : ''}}" bindtap="switchTab" data-tab="3">全部历史</view>
+  </view>
+
+  <!-- 可报名活动列表 -->
+  <view class="activity-list" wx:if="{{tab == 1}}">
+    <block wx:for="{{canSignList}}" wx:key="id">
+      <view class="activity-card">
+        <view class="activity-title">{{item.title}}</view>
+        <!-- 新增：活动地点 -->
+        <view class="activity-info">📍 地点：{{item.location || '未填写'}}</view>
+        <!-- 新增：活动积分 -->
+        <view class="activity-info">⭐ 积分：{{item.integral}} 分</view>
+        <view class="activity-info">开始：{{item.startTime}}</view>
+        <view class="activity-info">结束：{{item.endTime}}</view>
+        <view class="status {{item.canSign ? 'status-active' : 'status-ended'}}">{{item.statusText}}</view>
+        <button wx:if="{{item.canSign}}" class="sign-btn" bindtap="signUp" data-index="{{index}}">立即报名</button>
+        <button wx:else disabled class="sign-btn disabled">{{item.statusText}}</button>
+        <button wx:if="{{user.role === 2}}" class="list-btn" bindtap="viewParticipants" data-id="{{item.id}}">📋 查看名单</button>
+      </view>
+    </block>
+    <view wx:if="{{canSignList.length == 0}}" class="empty-tip">暂无可以报名的活动</view>
+  </view>
+
+  <!-- 我参与的活动列表 -->
+  <view class="activity-list" wx:if="{{tab == 2}}">
+    <block wx:for="{{myList}}" wx:key="id">
+      <view class="activity-card">
+        <view class="activity-title">{{item.title}}</view>
+        <!-- 新增：活动地点 -->
+        <view class="activity-info">📍 地点：{{item.location || '未填写'}}</view>
+        <!-- 新增：活动积分 -->
+        <view class="activity-info">⭐ 积分：{{item.integral}} 分</view>
+        <view class="activity-info">开始：{{item.startTime}}</view>
+        <view class="activity-info">结束：{{item.endTime}}</view>
+        <view class="status status-ended">已参与</view>
+        <button wx:if="{{user.role === 2}}" class="list-btn" bindtap="viewParticipants" data-id="{{item.id}}">📋 查看名单</button>
+      </view>
+    </block>
+    <view wx:if="{{myList.length == 0}}" class="empty-tip">暂无参与的活动</view>
+  </view>
+
+  <!-- 全部历史活动列表 -->
+  <view class="activity-list" wx:if="{{tab == 3}}">
+    <block wx:for="{{allList}}" wx:key="id">
+      <view class="activity-card">
+        <view class="activity-title">{{item.title}}</view>
+        <!-- 新增：活动地点 -->
+        <view class="activity-info">📍 地点：{{item.location || '未填写'}}</view>
+        <!-- 新增：活动积分 -->
+        <view class="activity-info">⭐ 积分：{{item.integral}} 分</view>
+        <view class="activity-info">开始：{{item.startTime}}</view>
+        <view class="activity-info">结束：{{item.endTime}}</view>
+        <view class="status status-ended">{{item.statusText}}</view>
+        <button wx:if="{{user.role === 2}}" class="list-btn" bindtap="viewParticipants" data-id="{{item.id}}">📋 查看名单</button>
+      </view>
+    </block>
+    <view wx:if="{{allList.length == 0}}" class="empty-tip">暂无历史活动</view>
+  </view>
+
+  <view class="add-btn" wx:if="{{user.role == 1 || user.role == 2}}" bindtap="showAddModal">+ 发布新活动</view>
+</view>

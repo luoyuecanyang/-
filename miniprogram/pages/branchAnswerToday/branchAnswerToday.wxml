@@ -1,0 +1,28 @@
+<!-- pages/branchAnswerToday/branchAnswerToday.wxml -->
+<view class="container">
+  <view class="title">今日支部答题情况</view>
+  <view class="subtitle">{{targetDate}}</view>
+
+  <view class="stat-card" wx:if="{{members.length > 0}}">
+    <view class="summary">
+      <text>总人数：{{totalCount}}</text>
+      <text>已完成：{{completedCount}}</text>
+      <text>完成率：{{completionRate}}%</text>
+    </view>
+    <view class="list">
+      <view class="list-header">
+        <text>姓名</text>
+        <text>答题情况</text>
+        <text>得分</text>
+      </view>
+      <view class="list-item" wx:for="{{members}}" wx:key="account">
+        <text>{{item.name}}</text>
+        <text wx:if="{{item.hasAnswered}}" class="completed">已完成</text>
+        <text wx:else class="not-completed">未完成</text>
+        <text>{{item.hasAnswered ? item.score + '分' : '--'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-tip">暂无党员数据</view>
+</view>

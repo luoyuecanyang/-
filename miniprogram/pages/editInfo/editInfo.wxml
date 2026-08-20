@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="title">修改个人资料</view>
+
+  <!-- 姓名 - 可编辑 -->
+  <view class="form-item">
+    <text>姓名</text>
+    <input value="{{newName}}" bindinput="setName" placeholder="请输入姓名" />
+  </view>
+
+  <!-- 联系电话 - 可编辑 + 11位手机号校验 -->
+  <view class="form-item">
+    <text>联系电话</text>
+    <input value="{{newPhone}}" bindinput="setPhone" placeholder="请输入11位手机号" maxlength="11" />
+  </view>
+
+  <!-- 所属支部 - 只读展示，读取branch字段 -->
+  <view class="form-item">
+    <text>所属支部</text>
+    <view class="readonly-text">{{userInfo.branch || '未填写'}}</view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <button class="btn" bindtap="saveInfo">保存修改</button>
+</view>

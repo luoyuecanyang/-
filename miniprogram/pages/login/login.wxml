@@ -1,0 +1,14 @@
+<view class="container">
+  <view style="font-size: 40rpx; text-align: center; margin: 80rpx 0; color: #c90000; font-weight: bold;">
+    党建积分系统登录
+  </view>
+
+  <input placeholder="请输入账号" bindinput="inputAccount" value="{{account}}" />
+  <input placeholder="请输入密码" password bindinput="inputPwd" value="{{pwd}}" />
+
+  <button class="btn" bindtap="handleLogin">登录</button>
+
+  <view style="text-align: center; margin-top: 40rpx; color: #999; font-size: 24rpx;">
+    测试账号：10000管理员/1000书记，密码：123456
+  </view>
+</view>

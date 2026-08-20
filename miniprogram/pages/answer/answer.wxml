@@ -1,0 +1,53 @@
+<!-- pages/answer/answer.wxml -->
+<view class="answer-container">
+  <!-- 书记/管理员专用管理栏 -->
+  <view wx:if="{{user.role == 1 || user.role == 2}}" class="admin-bar">
+    <button bindtap="resetTodayQuestions">刷新今日题目（重置所有党员答题记录）</button>
+    <button bindtap="goAddQuestion">➕ 添加新题目</button>
+    <button wx:if="{{user.role == 2}}" bindtap="goBranchAnswerToday">📊 查看支部今日答题情况</button>
+  </view>
+
+  <!-- 普通党员答题界面 -->
+  <block wx:if="{{user.role == 3 && !isSubmit}}">
+    <block wx:for="{{questionList}}" wx:key="id">
+      <view class="question-card">
+        <view class="question-title">{{index+1}}. {{item.title}}</view>
+        <radio-group class="options" bindchange="onOptionChange" data-qidx="{{index}}">
+          <label class="option-item" wx:for="{{item.options}}" wx:for-item="opt" wx:for-index="optIdx" wx:key="*this">
+            <radio value="{{optIdx}}" checked="{{userAnswer[index] == optIdx}}" />
+            <text class="option-text">{{opt}}</text>
+          </label>
+        </radio-group>
+      </view>
+    </block>
+    <button class="submit-btn" bindtap="submitAnswer">提交答卷</button>
+  </block>
+
+  <!-- 已答题的结果展示 -->
+  <view wx:if="{{user.role == 3 && isSubmit}}" class="result">
+    <view>得分：{{getScore}} 分</view>
+    <view>正确：{{rightNum}} / {{questionList.length}} 题</view>
+  </view>
+    <!-- 正确答案回顾列表 -->
+    <view class="answer-review"wx:if="{{user.role == 3 && isSubmit && showReview}}">
+      <view class="review-title">📖 答案解析</view>
+      <view class="review-item" wx:for="{{questionList}}" wx:key="id">
+        <view class="review-question">{{index+1}}. {{item.title}}</view>
+        <view class="review-answer">
+          <text class="label">你的答案：</text>
+          <text class="{{userAnswer[index] == item.answer ? 'correct-option' : 'wrong-option'}}">
+            {{userAnswer[index] >= 0 ? item.options[userAnswer[index]] : '未作答'}}
+          </text>
+        </view>
+        <view class="review-answer">
+          <text class="label">正确答案：</text>
+          <text class="correct-option">{{item.options[item.answer]}}</text>
+        </view>
+        <view wx:if="{{userAnswer[index] != item.answer}}" class="explain">
+          ❌ 答错了，正确答案是：{{item.options[item.answer]}}
+        </view>
+        <view wx:else class="explain correct">✅ 回答正确</view>
+      </view>
+    </view>
+  <!-- 书记提示已删除 -->
+</view>

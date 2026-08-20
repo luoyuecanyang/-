@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/activity/activity",
+    "pages/answer/answer",
+    "pages/rank/rank",
+    "pages/personal/personal",
+    "pages/addActivity/addActivity",
+    "pages/editInfo/editInfo",
+    "pages/modifyPwd/modifyPwd",
+    "pages/userManage/userManage",
+    "pages/add",
+    "pages/addQuestion/addQuestion",
+    "pages/batchRegister/batchRegister",
+    "pages/participants/participants",
+    "pages/branchAnswerToday/branchAnswerToday"
+  ],
+  "window": {
+    "navigationBarTitleText": "党建积分"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#c90000",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/personal/personal",
+        "text": "我的"
+      }
+    ]
+  }
+}

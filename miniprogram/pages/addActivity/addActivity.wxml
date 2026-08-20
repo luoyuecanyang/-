@@ -1,0 +1,63 @@
+<!-- pages/addActivity/addActivity.wxml -->
+<view class="add-container">
+  <view class="form-item">
+    <text>标题</text>
+    <input placeholder="请输入活动标题" bindinput="setTitle" value="{{title}}" />
+  </view>
+  <view class="form-item">
+    <text>内容</text>
+    <input placeholder="请输入活动内容" bindinput="setContent" value="{{content}}" />
+  </view>
+
+  <view class="form-item">
+    <text>报名开始时间</text>
+    <view class="time-row">
+      <picker mode="date" value="{{signStartDate}}" bindchange="onSignStartDateChange">
+        <view class="picker">{{signStartDate || '请选择日期'}}</view>
+      </picker>
+      <picker mode="time" value="{{signStartTime}}" bindchange="onSignStartTimeChange">
+        <view class="picker">{{signStartTime || '请选择时间'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="form-item">
+    <text>活动开始时间</text>
+    <view class="time-row">
+      <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+        <view class="picker">{{startDate || '请选择日期'}}</view>
+      </picker>
+      <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange">
+        <view class="picker">{{startTime || '请选择时间'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="form-item">
+    <text>活动结束时间</text>
+    <view class="time-row">
+      <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+        <view class="picker">{{endDate || '请选择日期'}}</view>
+      </picker>
+      <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+        <view class="picker">{{endTime || '请选择时间'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="form-item">
+    <text>最大报名人数</text>
+    <input type="number" placeholder="请输入最大报名人数" bindinput="setMaxUsers" value="{{maxUsers}}" />
+  </view>
+  <view class="form-item">
+    <text>奖励积分</text>
+    <input type="number" placeholder="请输入奖励积分" bindinput="setIntegral" value="{{integral}}" />
+  </view>
+
+  <view class="form-item">
+  <view class="label">活动地点</view>
+  <input class="input" placeholder="请输入活动地点" bindinput="setLocation" value="{{location}}" />
+</view>
+
+  <button bindtap="submitActivity">发布活动</button>
+</view>

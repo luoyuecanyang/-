@@ -1,0 +1,92 @@
+/* pages/activity/activity.wxss */
+.activity-container {
+  background-color: #f8f8f8;
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+.tab-bar {
+  display: flex;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 30rpx 0;
+  font-size: 28rpx;
+  color: #666;
+}
+.tab-item.active {
+  color: #c90000;
+  border-bottom: 4rpx solid #c90000;
+  font-weight: bold;
+}
+
+.activity-list {
+  padding: 20rpx;
+}
+.activity-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+}
+.activity-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #c90000;
+  margin-bottom: 15rpx;
+}
+.activity-info {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+.status {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  margin-top: 10rpx;
+}
+.status-active {
+  background: #d4edda;
+  color: #155724;
+}
+.status-ended {
+  background: #f8d7da;
+  color: #721c24;
+}
+.sign-btn {
+  background: #c90000;
+  color: white;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  padding: 16rpx;
+  margin-top: 20rpx;
+  width: 100%;
+}
+.sign-btn.disabled {
+  background: #e0e0e0;
+  color: #999;
+}
+.empty-tip {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+}
+.add-btn {
+  position: fixed;
+  bottom: 30rpx;
+  left: 30rpx;
+  right: 30rpx;
+  background: #c90000;
+  color: white;
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 60rpx;
+  font-size: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.2);
+}

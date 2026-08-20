@@ -1,0 +1,58 @@
+<!--pages/addQuestion/addQuestion.wxml-->
+<view class="container">
+  <!-- 标题卡片 -->
+  <view class="card">
+    <view class="card-title">
+      <text class="title-icon">📝</text>
+      <text class="title-text">添加党建题目</text>
+    </view>
+
+    <!-- 题目内容 -->
+    <view class="form-item">
+      <view class="label">题目内容 <text class="required">*</text></view>
+      <textarea class="textarea" placeholder="请输入题目内容" value="{{title}}" bindinput="onTitleInput" maxlength="200" auto-height />
+    </view>
+
+    <!-- 选项列表 -->
+    <view class="form-item">
+      <view class="label">选项列表 <text class="required">*</text></view>
+      <view class="options-container">
+        <block wx:for="{{options}}" wx:key="index">
+          <view class="option-item">
+            <view class="option-index">{{index + 1}}.</view>
+            <input class="option-input" placeholder="请输入选项内容" value="{{item}}" bindinput="onOptionInput" data-index="{{index}}" />
+            <view class="option-del" wx:if="{{options.length > 2}}" bindtap="removeOption" data-index="{{index}}">
+              <text class="del-icon">🗑️</text>
+            </view>
+          </view>
+        </block>
+      </view>
+      <!-- 添加选项按钮 -->
+      <button class="add-option-btn" bindtap="addOption">
+        <text class="btn-icon">+</text>
+        <text>添加选项</text>
+      </button>
+      <view class="hint">至少保留2个选项，可点击垃圾桶删除</view>
+    </view>
+
+    <!-- 正确答案 -->
+    <view class="form-item">
+      <view class="label">正确答案 <text class="required">*</text></view>
+      <radio-group class="radio-group" bindchange="onCorrectChange">
+        <label class="radio-item" wx:for="{{options}}" wx:key="index">
+          <radio value="{{index}}" checked="{{correctIndex === index}}" color="#c90000" />
+          <text class="radio-text">选项{{index + 1}}</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <!-- 分值 -->
+    <view class="form-item">
+      <view class="label">分值（默认2分）</view>
+      <input class="score-input" type="number" placeholder="请输入分值" value="{{score}}" bindinput="onScoreInput" />
+    </view>
+
+    <!-- 添加题目按钮（文字严格居中） -->
+    <button class="submit-btn" bindtap="submitQuestion">添加题目</button>
+  </view>
+</view>

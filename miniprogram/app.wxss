@@ -1,0 +1,54 @@
+/* app.wxss */
+page {
+  font-size: 32rpx;
+  background-color: #f8f8f8;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 卡片通用样式 */
+.card, .info-card, .activity-card, .question-card, .rank-list, .stats, .menu-list {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+
+/* 标题通用 */
+.title, .area-title, .rank-title, .user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+/* 按钮通用 */
+button {
+  font-size: 32rpx;
+  padding: 24rpx;
+  border-radius: 60rpx;
+  background-color: #c90000;
+  color: white;
+  margin: 20rpx 0;
+}
+
+/* 输入框通用 */
+input, picker {
+  font-size: 32rpx;
+  padding: 20rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 16rpx;
+  background-color: #fff;
+}
+
+/* 列表项 */
+.info-item, .menu-item, .rank-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  font-size: 32rpx;
+}
+.info-item:last-child, .menu-item:last-child, .rank-item:last-child {
+  border-bottom: none;
+}

@@ -1,0 +1,19 @@
+<!-- pages/batchRegister/batchRegister.wxml -->
+<view class="container">
+  <view class="card">
+    <view class="title">批量注册账号</view>
+    <view class="subtitle">每行一个账号，格式：账号 姓名 密码 角色(1管理员 2支部书记 3党员) 支部(可选)</view>
+    
+    <!-- 示例区域（单独显示，分行） -->
+    <view class="example">
+      <view class="example-title">示例：</view>
+      <view class="example-line">1001 张三 123456 3 第一支部</view>
+      <view class="example-line">1002 李四 123456 3 第二支部</view>
+    </view>
+
+    <textarea class="user-input" placeholder="请在此输入用户数据，每行一个" bindinput="onInput" value="{{userData}}"></textarea>
+    <button class="submit-btn" bindtap="batchRegister">开始注册</button>
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+    <view wx:if="{{resultMsg}}" class="result">{{resultMsg}}</view>
+  </view>
+</view>

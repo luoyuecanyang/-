@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="title">修改登录密码</view>
+
+  <view class="form-item">
+    <text>原密码</text>
+    <input password value="{{oldPwd}}" bindinput="setOldPwd" placeholder="请输入当前密码" />
+  </view>
+
+  <view class="form-item">
+    <text>新密码</text>
+    <input password value="{{newPwd}}" bindinput="setNewPwd" placeholder="请输入6位以上新密码" />
+  </view>
+
+  <view class="form-item">
+    <text>确认新密码</text>
+    <input password value="{{confirmPwd}}" bindinput="setConfirmPwd" placeholder="再次输入新密码" />
+  </view>
+
+  <button class="btn" bindtap="saveNewPwd">确认修改</button>
+</view>
